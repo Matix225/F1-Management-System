@@ -1,0 +1,16 @@
+services:
+  drivers-microservice:
+    build:
+      context: Drivers-microservice
+    ports:
+      - "8082:8082"
+  teams-microservice:
+    build:
+      context: Teams-microservice
+    ports:
+       - "8081:8081"
+  gateway-microservice:
+    build:
+      context: F1-Manager Gateway
+    ports:
+      - "8080:8080"

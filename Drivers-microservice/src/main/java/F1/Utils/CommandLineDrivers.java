@@ -6,6 +6,7 @@ import F1.Services.DriverService;
 import F1.Clients.TeamsClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -52,6 +53,10 @@ public class CommandLineDrivers implements CommandLineRunner {
             System.out.println("3. Add driver");
             System.out.println("4. Delete driver");
             System.out.println("5. Exit");
+
+            if (!scanner.hasNextLine()) {
+                return;
+            }
 
             int opt = Integer.parseInt(scanner.nextLine());
             switch(opt){

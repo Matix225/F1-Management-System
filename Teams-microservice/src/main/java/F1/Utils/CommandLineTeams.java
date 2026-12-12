@@ -35,6 +35,10 @@ public class CommandLineTeams implements CommandLineRunner {
             System.out.println("1. Show teams");
             System.out.println("2. Exit");
 
+            if (!scanner.hasNextLine()) {
+                return;
+            }
+
             int opt = Integer.parseInt(scanner.nextLine());
             switch(opt){
                 case 1:
