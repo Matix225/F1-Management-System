@@ -1,5 +1,6 @@
 package F1;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.gateway.route.RouteLocator;
@@ -13,19 +14,22 @@ public class GatewayApplication {
     }
 
     @Bean
-    public RouteLocator customRouteLocator(RouteLocatorBuilder builder){
+    public RouteLocator customRouteLocator(RouteLocatorBuilder builder,
+                                           @Value("${drivers.service.url}") String driverServiceURL,
+                                           @Value("${teams.service.url}") String teamServiceURL,
+                                           @Value("${gateway.host}") String host){
         return builder.routes()
                 .route("drivers", r -> r
-                        .host("localhost:8080")
+                        .host(host)
                         .and()
                         .path("/api/drivers/**", "/api/teams/*/drivers/**")
-                        .uri("http://localhost:8082")
+                        .uri(driverServiceURL)
                 )
                 .route("teams", r -> r
-                        .host("localhost:8080")
+                        .host(host)
                         .and()
                         .path("/api/teams/**")
-                        .uri("http://localhost:8081")
+                        .uri(teamServiceURL)
                 )
                 .build();
     }
