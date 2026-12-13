@@ -2,6 +2,7 @@ package F1.Utils;
 
 import F1.Entities.Team;
 import F1.Services.TeamService;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -16,6 +17,7 @@ public class DataInitializer {
         this.teamService = teamService;
     }
 
+    @PostConstruct
     public void initData(){
         initTeams();
     }

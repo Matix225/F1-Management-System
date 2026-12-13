@@ -4,6 +4,7 @@ import F1.Entities.Driver;
 import F1.DTO.Teams.TeamReadDTO;
 import F1.Services.DriverService;
 import F1.Clients.TeamsClient;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -22,6 +23,7 @@ public class DataInitializerDrivers {
         this.teamsClient = teamsClient;
     }
 
+    @PostConstruct
     public void initData(){
         //teams are created by Teams-microservice, so it has to be running
         try{
