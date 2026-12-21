@@ -90,4 +90,4 @@ Compose points NGINX to `http://gateway-service:8080`. NGINX normally sends that
 
 The project implements the F1 version of the course's category-and-elements model and includes the Spring Data, REST, microservice, Angular, and Docker Compose parts. The current Compose setup has one Teams service and one Drivers service. It does not include the Laboratory 7 Eureka discovery service, service load balancing, a centralized Spring Cloud Config service, two Drivers instances, or database migration tooling.
 
-Example data is inserted during service startup. Since the databases persist in Docker volumes, restarting services can add another set of example records.
+Example data is inserted during service startup only when the corresponding team name or driver race number is not already present. Existing records remain in the persistent Docker volumes without being seeded again.

@@ -23,6 +23,9 @@ public class DriverService {
     public Driver getDriverByUuid(UUID id){
         return driverRepository.findDriverByUuid(id);
     }
+    public Driver getDriverByRaceNumber(int raceNumber){
+        return driverRepository.findDriverByRaceNumber(raceNumber);
+    }
     public List<Driver> getDriversByTeamId(UUID teamId){
         return driverRepository.findDriversByTeamId(teamId);
     }

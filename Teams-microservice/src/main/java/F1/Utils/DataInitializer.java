@@ -33,7 +33,7 @@ public class DataInitializer {
         redBull.setRacesWon(131);
         redBull.setPodiums(242);
         redBull.setChampionshipsWon(6);
-        teamService.addTeam(redBull);
+        addTeamIfMissing(redBull);
 
         Team mercedes = new Team();
         mercedes.setUuid(generatePositiveUuid());
@@ -46,7 +46,7 @@ public class DataInitializer {
         mercedes.setRacesWon(133);
         mercedes.setPodiums(217);
         mercedes.setChampionshipsWon(8);
-        teamService.addTeam(mercedes);
+        addTeamIfMissing(mercedes);
 
         Team ferrari = new Team();
         ferrari.setUuid(generatePositiveUuid());
@@ -59,7 +59,7 @@ public class DataInitializer {
         ferrari.setRacesWon(252);
         ferrari.setPodiums(820);
         ferrari.setChampionshipsWon(16);
-        teamService.addTeam(ferrari);
+        addTeamIfMissing(ferrari);
 
         Team mclaren = new Team();
         mclaren.setUuid(generatePositiveUuid());
@@ -72,7 +72,7 @@ public class DataInitializer {
         mclaren.setRacesWon(192);
         mclaren.setPodiums(534);
         mclaren.setChampionshipsWon(9);
-        teamService.addTeam(mclaren);
+        addTeamIfMissing(mclaren);
 
         Team astonMartin = new Team();
         astonMartin.setUuid(generatePositiveUuid());
@@ -85,7 +85,7 @@ public class DataInitializer {
         astonMartin.setRacesWon(1);
         astonMartin.setPodiums(10);
         astonMartin.setChampionshipsWon(0);
-        teamService.addTeam(astonMartin);
+        addTeamIfMissing(astonMartin);
 
         Team alpine = new Team();
         alpine.setUuid(generatePositiveUuid());
@@ -98,7 +98,7 @@ public class DataInitializer {
         alpine.setRacesWon(21);
         alpine.setPodiums(107);
         alpine.setChampionshipsWon(2);
-        teamService.addTeam(alpine);
+        addTeamIfMissing(alpine);
 
         Team williams = new Team();
         williams.setUuid(generatePositiveUuid());
@@ -111,7 +111,7 @@ public class DataInitializer {
         williams.setRacesWon(114);
         williams.setPodiums(313);
         williams.setChampionshipsWon(9);
-        teamService.addTeam(williams);
+        addTeamIfMissing(williams);
 
         Team rb = new Team();
         rb.setUuid(generatePositiveUuid());
@@ -124,7 +124,7 @@ public class DataInitializer {
         rb.setRacesWon(2);
         rb.setPodiums(5);
         rb.setChampionshipsWon(0);
-        teamService.addTeam(rb);
+        addTeamIfMissing(rb);
 
         Team sauber = new Team();
         sauber.setUuid(generatePositiveUuid());
@@ -137,7 +137,7 @@ public class DataInitializer {
         sauber.setRacesWon(1);
         sauber.setPodiums(27);
         sauber.setChampionshipsWon(0);
-        teamService.addTeam(sauber);
+        addTeamIfMissing(sauber);
 
         Team haas = new Team();
         haas.setUuid(generatePositiveUuid());
@@ -150,8 +150,15 @@ public class DataInitializer {
         haas.setRacesWon(0);
         haas.setPodiums(0);
         haas.setChampionshipsWon(0);
-        teamService.addTeam(haas);
+        addTeamIfMissing(haas);
     }
+
+    private void addTeamIfMissing(Team team) {
+        if (teamService.getTeamByName(team.getName()) == null) {
+            teamService.addTeam(team);
+        }
+    }
+
     private UUID generatePositiveUuid() {
         UUID uuid;
         do {
