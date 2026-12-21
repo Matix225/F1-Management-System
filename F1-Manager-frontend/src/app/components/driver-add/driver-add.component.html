@@ -1,0 +1,132 @@
+<div class="page-header">
+  <div>
+    <h1>Dodaj nowego kierowcę</h1>
+    <p class="subtitle" *ngIf="teamName">Zespół docelowy: <strong>{{ teamName }}</strong></p>
+  </div>
+  <a [routerLink]="['/teams', teamId]" class="btn btn-secondary">← Powrót do zespołu</a>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-error">
+  {{ errorMessage }}
+</div>
+
+<div class="card">
+  <form [formGroup]="driverForm" (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="firstName">Imię *</label>
+        <input
+          id="firstName"
+          type="text"
+          formControlName="firstName"
+          placeholder="np. Lando"
+          [class.invalid]="driverForm.get('firstName')?.invalid && driverForm.get('firstName')?.touched"
+        />
+        <span
+          class="field-error"
+          *ngIf="driverForm.get('firstName')?.hasError('required') && driverForm.get('firstName')?.touched"
+        >
+          Imię jest wymagane.
+        </span>
+        <span
+          class="field-error"
+          *ngIf="driverForm.get('firstName')?.hasError('maxlength') && driverForm.get('firstName')?.touched"
+        >
+          Maksymalna długość to 50 znaków.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Nazwisko *</label>
+        <input
+          id="lastName"
+          type="text"
+          formControlName="lastName"
+          placeholder="np. Norris"
+          [class.invalid]="driverForm.get('lastName')?.invalid && driverForm.get('lastName')?.touched"
+        />
+        <span
+          class="field-error"
+          *ngIf="driverForm.get('lastName')?.hasError('required') && driverForm.get('lastName')?.touched"
+        >
+          Nazwisko jest wymagane.
+        </span>
+        <span
+          class="field-error"
+          *ngIf="driverForm.get('lastName')?.hasError('maxlength') && driverForm.get('lastName')?.touched"
+        >
+          Maksymalna długość to 50 znaków.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="raceNumber">Numer startowy (1–99) *</label>
+        <input
+          id="raceNumber"
+          type="number"
+          formControlName="raceNumber"
+          [class.invalid]="driverForm.get('raceNumber')?.invalid && driverForm.get('raceNumber')?.touched"
+        />
+        <span
+          class="field-error"
+          *ngIf="driverForm.get('raceNumber')?.invalid && driverForm.get('raceNumber')?.touched"
+        >
+          Numer startowy musi być liczbą z zakresu 1–99.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Wiek (min. 16 lat) *</label>
+        <input
+          id="age"
+          type="number"
+          formControlName="age"
+          [class.invalid]="driverForm.get('age')?.invalid && driverForm.get('age')?.touched"
+        />
+        <span
+          class="field-error"
+          *ngIf="driverForm.get('age')?.invalid && driverForm.get('age')?.touched"
+        >
+          Minimalny wiek kierowcy F1 to 16 lat.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="racesEntered">Liczba startów w GP *</label>
+        <input
+          id="racesEntered"
+          type="number"
+          formControlName="racesEntered"
+          [class.invalid]="driverForm.get('racesEntered')?.invalid && driverForm.get('racesEntered')?.touched"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="racesWon">Wygrane wyścigi *</label>
+        <input
+          id="racesWon"
+          type="number"
+          formControlName="racesWon"
+          [class.invalid]="driverForm.get('racesWon')?.invalid && driverForm.get('racesWon')?.touched"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="titlesWon">Tytuły mistrza świata *</label>
+        <input
+          id="titlesWon"
+          type="number"
+          formControlName="titlesWon"
+          [class.invalid]="driverForm.get('titlesWon')?.invalid && driverForm.get('titlesWon')?.touched"
+        />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-accent" [disabled]="submitting">
+        {{ submitting ? 'Zapisywanie...' : 'Dodaj kierowcę' }}
+      </button>
+      <a [routerLink]="['/teams', teamId]" class="btn btn-secondary">Anuluj</a>
+    </div>
+  </form>
+</div>

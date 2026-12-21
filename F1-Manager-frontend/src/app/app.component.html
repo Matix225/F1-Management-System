@@ -1,0 +1,20 @@
+<header class="navbar">
+  <div class="navbar-inner">
+    <a routerLink="/teams" class="brand">
+      <span class="brand-tag">F1</span>
+      <span>F1 Manager — AUI Lab 5</span>
+    </a>
+    <nav class="nav-links">
+      <a routerLink="/teams" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Zespoły (Kategorie)
+      </a>
+      <a routerLink="/teams/add" routerLinkActive="active">
+        + Nowy zespół
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

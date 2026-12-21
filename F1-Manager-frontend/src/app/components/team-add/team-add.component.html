@@ -1,0 +1,128 @@
+<div class="page-header">
+  <div>
+    <h1>Dodaj nowy zespół</h1>
+    <p class="subtitle">Utwórz nową kategorię (zespół konstruktorski F1)</p>
+  </div>
+  <a routerLink="/teams" class="btn btn-secondary">← Powrót do listy</a>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-error">
+  {{ errorMessage }}
+</div>
+
+<div class="card">
+  <form [formGroup]="teamForm" (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="name">Nazwa zespołu *</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="np. Williams Racing"
+          [class.invalid]="teamForm.get('name')?.invalid && teamForm.get('name')?.touched"
+        />
+        <span
+          class="field-error"
+          *ngIf="teamForm.get('name')?.hasError('required') && teamForm.get('name')?.touched"
+        >
+          Nazwa zespołu jest wymagana.
+        </span>
+        <span
+          class="field-error"
+          *ngIf="teamForm.get('name')?.hasError('maxlength') && teamForm.get('name')?.touched"
+        >
+          Maksymalna długość nazwy to 50 znaków.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="teamLeader">Szef zespołu (Team Principal) *</label>
+        <input
+          id="teamLeader"
+          type="text"
+          formControlName="teamLeader"
+          placeholder="np. James Vowles"
+          [class.invalid]="teamForm.get('teamLeader')?.invalid && teamForm.get('teamLeader')?.touched"
+        />
+        <span
+          class="field-error"
+          *ngIf="teamForm.get('teamLeader')?.hasError('required') && teamForm.get('teamLeader')?.touched"
+        >
+          Szef zespołu jest wymagany.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="firstEntry">Rok pierwszego startu (od 1950) *</label>
+        <input
+          id="firstEntry"
+          type="number"
+          formControlName="firstEntry"
+          [class.invalid]="teamForm.get('firstEntry')?.invalid && teamForm.get('firstEntry')?.touched"
+        />
+        <span
+          class="field-error"
+          *ngIf="teamForm.get('firstEntry')?.invalid && teamForm.get('firstEntry')?.touched"
+        >
+          Minimalna wartość to 1950.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="totalRaces">Liczba wyścigów *</label>
+        <input
+          id="totalRaces"
+          type="number"
+          formControlName="totalRaces"
+          [class.invalid]="teamForm.get('totalRaces')?.invalid && teamForm.get('totalRaces')?.touched"
+        />
+        <span
+          class="field-error"
+          *ngIf="teamForm.get('totalRaces')?.invalid && teamForm.get('totalRaces')?.touched"
+        >
+          Wartość nie może być mniejsza niż 0.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="racesWon">Wygrane wyścigi *</label>
+        <input
+          id="racesWon"
+          type="number"
+          formControlName="racesWon"
+          [class.invalid]="teamForm.get('racesWon')?.invalid && teamForm.get('racesWon')?.touched"
+        />
+        <span
+          class="field-error"
+          *ngIf="teamForm.get('racesWon')?.invalid && teamForm.get('racesWon')?.touched"
+        >
+          Wartość nie może być mniejsza niż 0.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="championshipsWon">Tytuły mistrzowskie konstruktorów *</label>
+        <input
+          id="championshipsWon"
+          type="number"
+          formControlName="championshipsWon"
+          [class.invalid]="teamForm.get('championshipsWon')?.invalid && teamForm.get('championshipsWon')?.touched"
+        />
+        <span
+          class="field-error"
+          *ngIf="teamForm.get('championshipsWon')?.invalid && teamForm.get('championshipsWon')?.touched"
+        >
+          Wartość nie może być mniejsza niż 0.
+        </span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-accent" [disabled]="submitting">
+        {{ submitting ? 'Zapisywanie...' : 'Dodaj zespół' }}
+      </button>
+      <a routerLink="/teams" class="btn btn-secondary">Anuluj</a>
+    </div>
+  </form>
+</div>
