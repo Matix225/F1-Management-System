@@ -1,80 +1,93 @@
-# 🏎️ F1 Teams & Drivers Management System
+# F1 Teams & Drivers Manager
 
-A distributed system for managing Formula 1 teams and drivers, built with a microservices architecture, REST APIs, and an Angular web application.
+A course project for managing Formula 1 teams and their drivers. It uses a one-to-many domain model: a team has multiple drivers, and each driver belongs to a team.
 
----
+## Features
 
-## 📋 About the Project
+- Browse, create, edit, view, and delete teams.
+- Browse drivers, view them by team, create, edit, view, and delete them.
+- Validate team membership when creating or editing a driver.
+- Delete a team's drivers when that team is deleted. Teams and Drivers communicate over REST.
+- Load example teams and drivers when the services start.
+- Use an Angular single-page application served by NGINX, with a Spring Cloud Gateway as the API entry point.
 
-The **F1 Teams & Drivers Management System** provides comprehensive management of racing teams and the drivers representing them. The project is designed for high scalability, reliability, and ease of deployment through containerization, service discovery, and load balancing mechanisms.
+## Architecture
 
-### Domain Model
-The system is based on a `1:N` relationship between two core entities:
-- **Team (`Team` / `Zespol`):** A category representing an F1 constructor/team (e.g., *Red Bull Racing, Ferrari, McLaren*).
-- **Driver (`Driver` / `Kierowca`):** An element representing a driver assigned to a specific team (e.g., *Max Verstappen, Charles Leclerc*).
+| Component | Responsibility | Port |
+| --- | --- | ---: |
+| `frontend` | Angular application served by NGINX; proxies `/api` requests to the Gateway | 80 |
+| `gateway-service` | Routes team and driver API requests to the backend services | 8080 |
+| `teams-service` | Team REST API, validation, and JPA persistence | 8081 |
+| `drivers-service` | Driver REST API, validation, and JPA persistence | 8082 |
+| `teams-db` | MySQL database for Teams | internal 3306 |
+| `drivers-db` | MySQL database for Drivers | internal 3306 |
 
----
+The two Spring Boot services use separate MySQL databases with named Docker volumes. Hibernate updates the schema on startup with `spring.jpa.hibernate.ddl-auto=update`; this project does not use Flyway or Liquibase migrations.
 
-## 🏛️ System Architecture
+The frontend calls the Gateway through `/api`. The Gateway routes `/api/teams/**` to Teams and driver paths to Drivers. The services use Docker Compose service names for internal communication.
 
-The system consists of independent components cooperating in a distributed environment:
+### API examples
 
-1. **`team-service` (Spring Boot):** A microservice responsible for managing F1 teams.
-2. **`driver-service` (Spring Boot):** A microservice managing drivers, capable of running multiple instances with load balancing.
-3. **`api-gateway` (Spring Cloud Gateway):** A single point of entry routing client requests to the appropriate microservices.
-4. **`discovery-service` (Spring Cloud Eureka):** A service registry enabling dynamic discovery of microservices and their instances.
-5. **`config-service` (Spring Cloud Config):** A centralized configuration server providing environment settings.
-6. **Frontend (Angular & NGINX):** An interactive Single Page Application (SPA) served by an NGINX HTTP server.
-7. **Relational Databases:** Dedicated databases for individual services with automated schema migration upon startup.
+Requests can go through the Gateway at `http://localhost:8080`:
 
----
+- `GET /api/teams` — list teams
+- `POST /api/teams` — create a team
+- `GET`, `PUT`, or `DELETE /api/teams/{id}` — read, update, or delete a team
+- `GET /api/drivers` — list drivers
+- `DELETE /api/drivers/{id}` — delete a driver
+- `GET` or `POST /api/teams/{teamId}/drivers` — list or add drivers for a team
+- `PUT /api/teams/{teamId}/drivers/{driverId}` — update a driver
 
-## ✨ Features
+Use `localhost` when calling the Gateway directly. Its current route rules match the `Host` value `localhost:8080`.
 
-- **Team Management:**
-  - Browse the list of all constructors and teams.
-  - Add new teams and edit existing data (e.g., number of Constructors' Championships won).
-  - Delete a team with cascading deletion of its assigned drivers.
-  - View team details along with a complete list of its drivers.
+## Build and run the complete project
 
-- **Driver Management:**
-  - Register and add new drivers to a selected team.
-  - Edit driver details (e.g., racing number or name).
-  - Remove drivers from the system.
-  - View detailed information about an individual driver.
+### Requirements
 
-- **Event-Driven Communication:**
-  - Automatic state synchronization of relationships between services when changes occur in the team structure.
+- JDK 21 and Maven
+- Node.js 22 and npm
+- Docker Desktop with the Docker Compose plugin, using Linux containers
 
----
+The Dockerfiles copy prebuilt application artifacts. Build the three Spring Boot JARs and the Angular files before starting Compose.
 
-## 🛠️ Tech Stack
+From the repository root, run:
 
-- **Backend:** Java, Spring Boot, Spring Data JPA, Spring MVC, Spring Cloud (Gateway, Eureka Discovery, Config)
-- **Frontend:** Angular, TypeScript, HTML5/SCSS, NGINX
-- **Databases & Migrations:** PostgreSQL / MySQL, Liquibase / Flyway
-- **Tools & Containerization:** Apache Maven, Project Lombok, Docker, Docker Compose
+```powershell
+mvn package
 
----
+cd F1-Manager-frontend
+npm ci
+npm run build
+cd ..
 
-## 🚀 Getting Started
+docker compose up --build -d
+```
 
-The entire environment can be easily launched using **Docker Compose**.
+`mvn package` builds the Teams, Drivers, and Gateway JARs into each module's `target` directory. The Angular build creates files under `F1-Manager-frontend/dist/f1-manager-frontend/browser`, which the frontend Dockerfile copies into NGINX.
 
-### Prerequisites:
-- [Docker](https://www.docker.com/) and Docker Compose installed.
+Check container status and follow logs with:
 
-### Installation & Running:
+```powershell
+docker compose ps
+docker compose logs -f
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/your-username/f1-teams-drivers.git](https://github.com/your-username/f1-teams-drivers.git)
-   cd f1-teams-drivers
-   Start the environment in containers:
-2. **Start the environment in containers:**
-docker-compose up --build
+Open the application and APIs here:
 
-3. **Access the application:**
-Web Interface (Angular): http://localhost:80
-API Gateway: http://localhost:8080
-Eureka Discovery Console: http://localhost:8761
+- Frontend: <http://localhost/>
+- Gateway team API: <http://localhost:8080/api/teams>
+- Gateway driver API: <http://localhost:8080/api/drivers>
+- Teams service directly: <http://localhost:8081/api/teams>
+- Drivers service directly: <http://localhost:8082/api/drivers>
+
+Stop the containers with `docker compose down`. The named database volumes remain, so stored data is kept between starts.
+
+### Frontend-to-Gateway Host setting
+
+Compose points NGINX to `http://gateway-service:8080`. NGINX normally sends that upstream name in the `Host` header, while the Gateway currently matches `localhost:8080`. Align those values for frontend API requests to route successfully: for example, configure NGINX to send `Host: localhost:8080`, or change the Gateway host predicate to accept the upstream host. Direct requests to the Gateway should use `localhost:8080`, not `127.0.0.1:8080`.
+
+## Course scope and current limits
+
+The project implements the F1 version of the course's category-and-elements model and includes the Spring Data, REST, microservice, Angular, and Docker Compose parts. The current Compose setup has one Teams service and one Drivers service. It does not include the Laboratory 7 Eureka discovery service, service load balancing, a centralized Spring Cloud Config service, two Drivers instances, or database migration tooling.
+
+Example data is inserted during service startup only when the corresponding team name or driver race number is not already present. Existing records remain in the persistent Docker volumes without being seeded again.

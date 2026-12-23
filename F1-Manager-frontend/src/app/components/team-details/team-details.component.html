@@ -1,0 +1,120 @@
+<div class="page-header">
+  <div>
+    <h1>{{ team ? team.name : 'Szczegóły zespołu' }}</h1>
+    <p class="subtitle">Szczegóły wybranej kategorii oraz lista przypisanych elementów (kierowców)</p>
+  </div>
+  <div class="actions-group">
+    <a *ngIf="team" [routerLink]="['/teams', team.id, 'edit']" class="btn btn-warning">
+      Edytuj zespół
+    </a>
+    <a routerLink="/teams" class="btn btn-secondary">← Powrót do listy zespołów</a>
+  </div>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-error">
+  {{ errorMessage }}
+</div>
+
+<div *ngIf="loading" class="card">
+  <div class="empty-state">Ładowanie szczegółów zespołu...</div>
+</div>
+
+<ng-container *ngIf="!loading && team">
+  <!-- Szczegóły wybranej kategorii (zespołu) -->
+  <div class="card">
+    <h2>Informacje o zespole</h2>
+    <div class="details-grid">
+      <div class="detail-item">
+        <div class="detail-label">Nazwa zespołu</div>
+        <div class="detail-value">{{ team.name }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Szef zespołu</div>
+        <div class="detail-value">{{ team.teamLeader }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Rok debiutu</div>
+        <div class="detail-value">{{ team.firstEntry }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Mistrzostwa konstruktorów</div>
+        <div class="detail-value">{{ team.championshipsWon }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">UUID zespołu</div>
+        <div class="detail-value">{{ team.id }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lista elementów (kierowców) należących do tej kategorii -->
+  <div class="card">
+    <div class="page-header">
+      <div>
+        <h2>Kierowcy zespołu ({{ drivers.length }})</h2>
+        <p class="subtitle">Elementy przypisane do tej kategorii</p>
+      </div>
+      <!-- Zadanie 5: Dodanie nowego elementu z widoku szczegółów kategorii -->
+      <a [routerLink]="['/teams', team.id, 'drivers', 'add']" class="btn btn-accent">
+        + Dodaj kierowcę
+      </a>
+    </div>
+
+    <div *ngIf="drivers.length === 0" class="empty-state">
+      <p>Ten zespół nie ma jeszcze przypisanych kierowców.</p>
+      <a [routerLink]="['/teams', team.id, 'drivers', 'add']" class="btn btn-primary">
+        Dodaj pierwszego kierowcę
+      </a>
+    </div>
+
+    <div *ngIf="drivers.length > 0" class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Numer startowy</th>
+            <th>Imię i nazwisko</th>
+            <th>Zespół</th>
+            <th>Akcje</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let driver of drivers">
+            <td>
+              <span class="badge badge-dark">#{{ driver.raceNumber }}</span>
+            </td>
+            <td>
+              <strong>{{ driver.firstName }} {{ driver.lastName }}</strong>
+            </td>
+            <td>{{ driver.teamName }}</td>
+            <td>
+              <div class="actions-group">
+                <!-- Zadanie 7: Szczegóły elementu -->
+                <a
+                  [routerLink]="['/teams', team.id, 'drivers', driver.id]"
+                  class="btn btn-sm btn-info"
+                >
+                  Szczegóły
+                </a>
+                <!-- Zadanie 6: Edycja elementu -->
+                <a
+                  [routerLink]="['/teams', team.id, 'drivers', driver.id, 'edit']"
+                  class="btn btn-sm btn-warning"
+                >
+                  Edytuj
+                </a>
+                <!-- Zadanie 4: Usunięcie wybranego elementu -->
+                <button
+                  type="button"
+                  (click)="onDeleteDriver(driver)"
+                  class="btn btn-sm btn-danger"
+                >
+                  Usuń
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ng-container>

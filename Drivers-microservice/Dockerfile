@@ -1,0 +1,14 @@
+FROM eclipse-temurin:21.0.8_9-jre
+LABEL author="Mateusz Fiedorczuk"
+
+ENV VERSION="1.0.0"
+ENV SERVER_PORT=8082
+
+ENV SPRING_DATASOURCE_URL=jdbc:mysql://drivers-db:3306/drivers
+ENV SPRING_DATASOURCE_USERNAME=admin
+ENV SPRING_DATASOURCE_PASSWORD=12345
+ENV TEAMS_SERVICE_URL=http://localhost:8081
+
+EXPOSE 8082
+COPY target/drivers-microservice-${VERSION}.jar /driversMicroservice/drivers_microservice.jar
+CMD ["java", "-jar", "/driversMicroservice/drivers_microservice.jar"]

@@ -4,6 +4,7 @@ import F1.Entities.Driver;
 import F1.DTO.Teams.TeamReadDTO;
 import F1.Services.DriverService;
 import F1.Clients.TeamsClient;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -22,6 +23,7 @@ public class DataInitializerDrivers {
         this.teamsClient = teamsClient;
     }
 
+    @PostConstruct
     public void initData(){
         //teams are created by Teams-microservice, so it has to be running
         try{
@@ -52,7 +54,7 @@ public class DataInitializerDrivers {
             red1.setPodiums(135);
             red1.setPolePositions(49);
             red1.setTitlesWon(4);
-            driverService.addDriver(red1);
+            addDriverIfMissing(red1);
 
             Driver red2 = new Driver();
             red2.setUuid(generatePositiveUuid());
@@ -66,7 +68,7 @@ public class DataInitializerDrivers {
             red2.setPodiums(3);
             red2.setPolePositions(0);
             red2.setTitlesWon(0);
-            driverService.addDriver(red2);
+            addDriverIfMissing(red2);
         }
 
         TeamReadDTO mercedes = teams.stream()
@@ -87,7 +89,7 @@ public class DataInitializerDrivers {
             mer1.setPodiums(32);
             mer1.setPolePositions(13);
             mer1.setTitlesWon(0);
-            driverService.addDriver(mer1);
+            addDriverIfMissing(mer1);
 
             Driver mer2 = new Driver();
             mer2.setUuid(generatePositiveUuid());
@@ -101,7 +103,7 @@ public class DataInitializerDrivers {
             mer2.setPodiums(16);
             mer2.setPolePositions(6);
             mer2.setTitlesWon(0);
-            driverService.addDriver(mer2);
+            addDriverIfMissing(mer2);
         }
 
         TeamReadDTO ferrari = teams.stream()
@@ -122,7 +124,7 @@ public class DataInitializerDrivers {
             fer1.setPodiums(43);
             fer1.setPolePositions(26);
             fer1.setTitlesWon(0);
-            driverService.addDriver(fer1);
+            addDriverIfMissing(fer1);
 
             Driver fer2 = new Driver();
             fer2.setUuid(generatePositiveUuid());
@@ -136,7 +138,7 @@ public class DataInitializerDrivers {
             fer2.setPodiums(201);
             fer2.setPolePositions(104);
             fer2.setTitlesWon(7);
-            driverService.addDriver(fer2);
+            addDriverIfMissing(fer2);
         }
 
         TeamReadDTO mclaren = teams.stream()
@@ -157,7 +159,7 @@ public class DataInitializerDrivers {
             mcl1.setPodiums(35);
             mcl1.setPolePositions(10);
             mcl1.setTitlesWon(1);
-            driverService.addDriver(mcl1);
+            addDriverIfMissing(mcl1);
 
             Driver mcl2 = new Driver();
             mcl2.setUuid(generatePositiveUuid());
@@ -171,7 +173,7 @@ public class DataInitializerDrivers {
             mcl2.setPodiums(22);
             mcl2.setPolePositions(2);
             mcl2.setTitlesWon(0);
-            driverService.addDriver(mcl2);
+            addDriverIfMissing(mcl2);
         }
 
         TeamReadDTO astonMartin = teams.stream()
@@ -192,7 +194,7 @@ public class DataInitializerDrivers {
             ast1.setPodiums(106);
             ast1.setPolePositions(22);
             ast1.setTitlesWon(2);
-            driverService.addDriver(ast1);
+            addDriverIfMissing(ast1);
 
             Driver ast2 = new Driver();
             ast2.setUuid(generatePositiveUuid());
@@ -206,7 +208,7 @@ public class DataInitializerDrivers {
             ast2.setPodiums(3);
             ast2.setPolePositions(1);
             ast2.setTitlesWon(0);
-            driverService.addDriver(ast2);
+            addDriverIfMissing(ast2);
         }
 
         TeamReadDTO alpine = teams.stream()
@@ -227,7 +229,7 @@ public class DataInitializerDrivers {
             alp1.setPodiums(5);
             alp1.setPolePositions(0);
             alp1.setTitlesWon(0);
-            driverService.addDriver(alp1);
+            addDriverIfMissing(alp1);
 
             Driver alp2 = new Driver();
             alp2.setUuid(generatePositiveUuid());
@@ -241,7 +243,7 @@ public class DataInitializerDrivers {
             alp2.setPodiums(0);
             alp2.setPolePositions(0);
             alp2.setTitlesWon(0);
-            driverService.addDriver(alp2);
+            addDriverIfMissing(alp2);
         }
 
         TeamReadDTO williams = teams.stream()
@@ -262,7 +264,7 @@ public class DataInitializerDrivers {
             wil1.setPodiums(2);
             wil1.setPolePositions(0);
             wil1.setTitlesWon(0);
-            driverService.addDriver(wil1);
+            addDriverIfMissing(wil1);
 
             Driver wil2 = new Driver();
             wil2.setUuid(generatePositiveUuid());
@@ -276,7 +278,7 @@ public class DataInitializerDrivers {
             wil2.setPodiums(26);
             wil2.setPolePositions(6);
             wil2.setTitlesWon(0);
-            driverService.addDriver(wil2);
+            addDriverIfMissing(wil2);
         }
 
         TeamReadDTO rbTeam = teams.stream()
@@ -297,7 +299,7 @@ public class DataInitializerDrivers {
             rb1.setPodiums(0);
             rb1.setPolePositions(0);
             rb1.setTitlesWon(0);
-            driverService.addDriver(rb1);
+            addDriverIfMissing(rb1);
 
             Driver rb2 = new Driver();
             rb2.setUuid(generatePositiveUuid());
@@ -311,7 +313,7 @@ public class DataInitializerDrivers {
             rb2.setPodiums(0);
             rb2.setPolePositions(0);
             rb2.setTitlesWon(0);
-            driverService.addDriver(rb2);
+            addDriverIfMissing(rb2);
         }
 
         TeamReadDTO sauber = teams.stream()
@@ -332,7 +334,7 @@ public class DataInitializerDrivers {
             sau1.setPodiums(0);
             sau1.setPolePositions(1);
             sau1.setTitlesWon(0);
-            driverService.addDriver(sau1);
+            addDriverIfMissing(sau1);
 
             Driver sau2 = new Driver();
             sau2.setUuid(generatePositiveUuid());
@@ -346,7 +348,7 @@ public class DataInitializerDrivers {
             sau2.setPodiums(0);
             sau2.setPolePositions(0);
             sau2.setTitlesWon(0);
-            driverService.addDriver(sau2);
+            addDriverIfMissing(sau2);
         }
 
         TeamReadDTO haas = teams.stream()
@@ -367,7 +369,7 @@ public class DataInitializerDrivers {
             haa1.setPodiums(4);
             haa1.setPolePositions(0);
             haa1.setTitlesWon(0);
-            driverService.addDriver(haa1);
+            addDriverIfMissing(haa1);
 
             Driver haa2 = new Driver();
             haa2.setUuid(generatePositiveUuid());
@@ -381,9 +383,15 @@ public class DataInitializerDrivers {
             haa2.setPodiums(0);
             haa2.setPolePositions(0);
             haa2.setTitlesWon(0);
-            driverService.addDriver(haa2);
+            addDriverIfMissing(haa2);
         }
     }
+    private void addDriverIfMissing(Driver driver) {
+        if (driverService.getDriverByRaceNumber(driver.getRaceNumber()) == null) {
+            driverService.addDriver(driver);
+        }
+    }
+
     private UUID generatePositiveUuid() {
         UUID uuid;
         do {

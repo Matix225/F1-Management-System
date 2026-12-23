@@ -1,0 +1,61 @@
+<div class="page-header">
+  <div>
+    <h1>
+      {{ driver ? driver.firstName + ' ' + driver.lastName : 'Szczegóły kierowcy' }}
+    </h1>
+    <p class="subtitle">Szczegóły wybranego elementu w ramach kategorii</p>
+  </div>
+  <div class="actions-group">
+    <a
+      *ngIf="driver"
+      [routerLink]="['/teams', teamId, 'drivers', driver.id, 'edit']"
+      class="btn btn-warning"
+    >
+      Edytuj kierowcę
+    </a>
+    <button
+      *ngIf="driver"
+      type="button"
+      (click)="onDeleteDriver()"
+      class="btn btn-danger"
+    >
+      Usuń kierowcę
+    </button>
+    <a [routerLink]="['/teams', teamId]" class="btn btn-secondary">← Powrót do zespołu</a>
+  </div>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-error">
+  {{ errorMessage }}
+</div>
+
+<div class="card">
+  <div *ngIf="loading" class="empty-state">Ładowanie szczegółów kierowcy...</div>
+
+  <div *ngIf="!loading && driver" class="details-grid">
+    <div class="detail-item">
+      <div class="detail-label">Imię</div>
+      <div class="detail-value">{{ driver.firstName }}</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Nazwisko</div>
+      <div class="detail-value">{{ driver.lastName }}</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Numer startowy</div>
+      <div class="detail-value">#{{ driver.raceNumber }}</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Zespół (Kategoria)</div>
+      <div class="detail-value">{{ driver.teamName }}</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">UUID kierowcy</div>
+      <div class="detail-value">{{ driver.id }}</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">UUID zespołu</div>
+      <div class="detail-value">{{ teamId }}</div>
+    </div>
+  </div>
+</div>
